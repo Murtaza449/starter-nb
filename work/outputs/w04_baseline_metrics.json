@@ -1,0 +1,57 @@
+{
+  "dataset": "starter",
+  "min_impressions": 500,
+  "usual_ctr": 0.003085860719044201,
+  "eligible_pages": 11119,
+  "flagged_pages": 5107,
+  "judged_pages": 8825,
+  "base_rate": 0.35376770538243624,
+  "precision_at": {
+    "10": 0.8,
+    "20": 0.8,
+    "50": 0.78,
+    "100": 0.83
+  },
+  "client_holdout": [
+    {
+      "seed": 42,
+      "test_pages": 575,
+      "test_clients": 9,
+      "base_rate": 0.2643478260869565,
+      "rule_p20": 0.75,
+      "rule_p50": 0.62
+    },
+    {
+      "seed": 43,
+      "test_pages": 4181,
+      "test_clients": 9,
+      "base_rate": 0.2944271705333652,
+      "rule_p20": 0.6,
+      "rule_p50": 0.72
+    },
+    {
+      "seed": 44,
+      "test_pages": 3252,
+      "test_clients": 9,
+      "base_rate": 0.44956949569495697,
+      "rule_p20": 0.95,
+      "rule_p50": 0.94
+    },
+    {
+      "seed": 45,
+      "test_pages": 3659,
+      "test_clients": 9,
+      "base_rate": 0.31019404208800216,
+      "rule_p20": 0.6,
+      "rule_p50": 0.7
+    },
+    {
+      "seed": 46,
+      "test_pages": 2797,
+      "test_clients": 9,
+      "base_rate": 0.2695745441544512,
+      "rule_p20": 0.7,
+      "rule_p50": 0.72
+    }
+  ]
+}
