@@ -1,0 +1,126 @@
+{
+  "dataset": "starter",
+  "pages": 8825,
+  "features": [
+    "log_impressions",
+    "log_clicks",
+    "log_ctr_vs_usual",
+    "log_sessions",
+    "age_at_decision",
+    "word_count",
+    "log_search_volume",
+    "cpc",
+    "competition",
+    "main_intent",
+    "content_type"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "mean_scores": {
+    "random (base rate)": {
+      "ROC AUC": 0.5,
+      "P@20": 0.3176226157115464,
+      "P@50": 0.3176226157115464,
+      "missed clicks covered": null,
+      "median impressions": null
+    },
+    "week-4 rule": {
+      "ROC AUC": 0.7561445618266498,
+      "P@20": 0.72,
+      "P@50": 0.74,
+      "missed clicks covered": 0.29751998252359957,
+      "median impressions": 31982.4
+    },
+    "logistic regression": {
+      "ROC AUC": 0.8175586422181791,
+      "P@20": 0.85,
+      "P@50": 0.792,
+      "missed clicks covered": 0.03819374614032112,
+      "median impressions": 2597.2
+    },
+    "decision tree (depth 3)": {
+      "ROC AUC": 0.7995838677064939,
+      "P@20": 0.7,
+      "P@50": 0.644,
+      "missed clicks covered": 0.030563331624434326,
+      "median impressions": 2001.1
+    },
+    "random forest": {
+      "ROC AUC": 0.8190724899463447,
+      "P@20": 0.82,
+      "P@50": 0.796,
+      "missed clicks covered": 0.056857372370022585,
+      "median impressions": 3070.6
+    },
+    "gradient boosting": {
+      "ROC AUC": 0.8132686302317145,
+      "P@20": 0.8300000000000001,
+      "P@50": 0.812,
+      "missed clicks covered": 0.21736953083753302,
+      "median impressions": 11214.9
+    },
+    "COMBINED: logistic x missing clicks": {
+      "ROC AUC": 0.7629152230630902,
+      "P@20": 0.8099999999999999,
+      "P@50": 0.796,
+      "missed clicks covered": 0.28471336260966706,
+      "median impressions": 28346.7
+    }
+  },
+  "p50_by_seed": {
+    "COMBINED: logistic x missing clicks": {
+      "42": 0.68,
+      "43": 0.76,
+      "44": 0.98,
+      "45": 0.8,
+      "46": 0.76
+    },
+    "decision tree (depth 3)": {
+      "42": 0.66,
+      "43": 0.52,
+      "44": 0.76,
+      "45": 0.72,
+      "46": 0.56
+    },
+    "gradient boosting": {
+      "42": 0.76,
+      "43": 0.8,
+      "44": 1.0,
+      "45": 0.82,
+      "46": 0.68
+    },
+    "logistic regression": {
+      "42": 0.8,
+      "43": 0.82,
+      "44": 0.88,
+      "45": 0.78,
+      "46": 0.68
+    },
+    "random (base rate)": {
+      "42": 0.2643478260869565,
+      "43": 0.2944271705333652,
+      "44": 0.44956949569495697,
+      "45": 0.31019404208800216,
+      "46": 0.2695745441544512
+    },
+    "random forest": {
+      "42": 0.72,
+      "43": 0.82,
+      "44": 0.88,
+      "45": 0.82,
+      "46": 0.74
+    },
+    "week-4 rule": {
+      "42": 0.62,
+      "43": 0.72,
+      "44": 0.94,
+      "45": 0.7,
+      "46": 0.72
+    }
+  }
+}
