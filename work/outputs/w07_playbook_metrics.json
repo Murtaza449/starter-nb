@@ -1,0 +1,251 @@
+{
+  "dataset": "starter",
+  "pages_scored": 11119,
+  "flagged": 5148,
+  "base_rate": 0.35376770538243624,
+  "groups": [
+    {
+      "group": "Ranks well, few clicks",
+      "pages": 1041,
+      "clients": 20,
+      "judged": 1016,
+      "stayed_low": 0.6643700787401575,
+      "missed_clicks": 18881.556805052012,
+      "in top 50": 25
+    },
+    {
+      "group": "Seen but deep",
+      "pages": 757,
+      "clients": 10,
+      "judged": 736,
+      "stayed_low": 0.4483695652173913,
+      "missed_clicks": 4730.983179925099,
+      "in top 50": 23
+    },
+    {
+      "group": "Just off page one",
+      "pages": 346,
+      "clients": 14,
+      "judged": 334,
+      "stayed_low": 0.6407185628742516,
+      "missed_clicks": 3061.877513358984,
+      "in top 50": 0
+    },
+    {
+      "group": "Too little evidence",
+      "pages": 2590,
+      "clients": 23,
+      "judged": 1342,
+      "stayed_low": 0.613263785394933,
+      "missed_clicks": 2444.7179121810514,
+      "in top 50": 0
+    },
+    {
+      "group": "Zero clicks",
+      "pages": 414,
+      "clients": 18,
+      "judged": 365,
+      "stayed_low": 0.6876712328767123,
+      "missed_clicks": 1540.435636419492,
+      "in top 50": 2
+    }
+  ],
+  "capacity": [
+    {
+      "pages reviewed": 10,
+      "hours": 7.5,
+      "stayed low": 0.8,
+      "hours on false alarms": 1.4999999999999996,
+      "missed clicks covered": 0.04976799563095892,
+      "clicks/hour if 10% won back": 25.959114326202712
+    },
+    {
+      "pages reviewed": 25,
+      "hours": 18.75,
+      "stayed low": 0.92,
+      "hours on false alarms": 1.4999999999999993,
+      "missed clicks covered": 0.08230478940555898,
+      "clicks/hour if 10% won back": 18.48747441003832
+    },
+    {
+      "pages reviewed": 50,
+      "hours": 37.5,
+      "stayed low": 0.82,
+      "hours on false alarms": 6.750000000000002,
+      "missed clicks covered": 0.1070333799412513,
+      "clicks/hour if 10% won back": 11.459970075773775
+    },
+    {
+      "pages reviewed": 100,
+      "hours": 75.0,
+      "stayed low": 0.9,
+      "hours on false alarms": 7.499999999999998,
+      "missed clicks covered": 0.1735290946053253,
+      "clicks/hour if 10% won back": 9.757792188443128
+    },
+    {
+      "pages reviewed": 200,
+      "hours": 150.0,
+      "stayed low": 0.8341708542713567,
+      "hours on false alarms": 24.87437185929649,
+      "missed clicks covered": 0.2441730621520762,
+      "clicks/hour if 10% won back": 6.633186267681264
+    },
+    {
+      "pages reviewed": 500,
+      "hours": 375.0,
+      "stayed low": 0.751004016064257,
+      "hours on false alarms": 93.37349397590361,
+      "missed clicks covered": 0.3615605403377552,
+      "clicks/hour if 10% won back": 3.9869799974199727
+    }
+  ],
+  "capacity_rule": [
+    {
+      "pages reviewed": 10,
+      "hours": 7.5,
+      "stayed low": 0.7,
+      "hours on false alarms": 2.2500000000000004,
+      "missed clicks covered": 0.057043901041367105,
+      "clicks/hour if 10% won back": 28.788460675667146
+    },
+    {
+      "pages reviewed": 25,
+      "hours": 18.75,
+      "stayed low": 0.8,
+      "hours on false alarms": 3.749999999999999,
+      "missed clicks covered": 0.08539506596776598,
+      "clicks/hour if 10% won back": 18.105164819757082
+    },
+    {
+      "pages reviewed": 50,
+      "hours": 37.5,
+      "stayed low": 0.78,
+      "hours on false alarms": 8.249999999999998,
+      "missed clicks covered": 0.12203862802929022,
+      "clicks/hour if 10% won back": 12.842919764192915
+    },
+    {
+      "pages reviewed": 100,
+      "hours": 75.0,
+      "stayed low": 0.82,
+      "hours on false alarms": 13.500000000000004,
+      "missed clicks covered": 0.17545053486591883,
+      "clicks/hour if 10% won back": 9.600460953458958
+    },
+    {
+      "pages reviewed": 200,
+      "hours": 150.0,
+      "stayed low": 0.795,
+      "hours on false alarms": 30.749999999999993,
+      "missed clicks covered": 0.26631389179256015,
+      "clicks/hour if 10% won back": 7.157501175786324
+    },
+    {
+      "pages reviewed": 500,
+      "hours": 375.0,
+      "stayed low": 0.7214428857715431,
+      "hours on false alarms": 104.45891783567133,
+      "missed clicks covered": 0.375220788769576,
+      "clicks/hour if 10% won back": 4.0977979664352295
+    }
+  ],
+  "assumptions": {
+    "minutes_per_review": 45,
+    "share_won_back": 0.1
+  },
+  "decay_by_age": [
+    {
+      "age_tier": "31-90",
+      "pages": 227,
+      "clients": 10,
+      "dropped": 0.7312775330396476,
+      "same_client": 0.6197148760082297
+    },
+    {
+      "age_tier": "91-180",
+      "pages": 7167,
+      "clients": 19,
+      "dropped": 0.7124319799079113,
+      "same_client": 0.6469273803563762
+    },
+    {
+      "age_tier": "181-365",
+      "pages": 6404,
+      "clients": 22,
+      "dropped": 0.6125858838226109,
+      "same_client": 0.6171003248350357
+    },
+    {
+      "age_tier": "365+",
+      "pages": 4212,
+      "clients": 9,
+      "dropped": 0.44990503323836656,
+      "same_client": 0.5605141756620167
+    }
+  ],
+  "decay_by_freshness": [
+    {
+      "freshness_tier": "0-30",
+      "pages": 10900,
+      "clients": 28,
+      "dropped": 0.6077064220183486,
+      "same_client": 0.6002649808198371
+    },
+    {
+      "freshness_tier": "31-90",
+      "pages": 85,
+      "clients": 5,
+      "dropped": 0.5882352941176471,
+      "same_client": 0.41184713484162644
+    },
+    {
+      "freshness_tier": "91-180",
+      "pages": 7004,
+      "clients": 18,
+      "dropped": 0.6276413478012565,
+      "same_client": 0.6420276152812813
+    },
+    {
+      "freshness_tier": "181+",
+      "pages": 21,
+      "clients": 7,
+      "dropped": 0.9523809523809523,
+      "same_client": 0.7306326272449092
+    }
+  ],
+  "p50_mean": 0.8050000000000002,
+  "p50_limit": 0.72,
+  "monitoring": [
+    {
+      "check": "Precision@50",
+      "value now": "0.82",
+      "trigger": "below 0.72",
+      "fired": "no"
+    },
+    {
+      "check": "Model minus rule at 50",
+      "value now": "+0.04",
+      "trigger": "below 0",
+      "fired": "no"
+    },
+    {
+      "check": "Usual CTR change",
+      "value now": "+13%",
+      "trigger": "beyond 25%",
+      "fired": "no"
+    },
+    {
+      "check": "Zero-click share change",
+      "value now": "-1.0 points",
+      "trigger": "above +10",
+      "fired": "no"
+    },
+    {
+      "check": "Largest client share of top 50",
+      "value now": "30%",
+      "trigger": "above 50%",
+      "fired": "no"
+    }
+  ]
+}
