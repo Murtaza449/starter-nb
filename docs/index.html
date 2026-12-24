@@ -57,7 +57,7 @@ header{grid-column:1}nav{grid-column:2;grid-row:1/span 2;margin:.6rem 0 0;positi
 <p class="by"><b>Murtaza Naqvi</b><br>FlyRank ML Internship, Applied Search Intelligence · December 2026<br><a href="https://github.com/Murtaza449/starter-nb">Code and notebooks</a></p>
 <section class="abstract" id="abstract">
 <h2>Abstract</h2>
-<p>Content teams can review only a few pages a month, so which under-clicked search pages should they look at first? I studied 8,825 pseudonymized pages from 28 clients, using one 30-day window to rank them and the next 30 days to see which stayed under-clicked. I compared a hand-written rule, three machine-learning models, and a ranking that multiplies a model’s probability by the clicks a page is missing, over 100 splits with whole clients held out. The combined ranking was right for 80.5% of its top 50 pages, against 76.1% for the rule and 33.7% for random picking, while still finding almost as many of the missed clicks as the rule. The result supports a human review list; it does not show that editing a page would raise its clicks.</p>
+<p>FlyRank looks after thousands of search pages for its clients, but a person can review only a few each month, so which under-clicked pages should come first? I studied 8,825 pseudonymized pages from 28 clients, using one 30-day window to rank them and the next 30 days to see which stayed under-clicked. I compared a hand-written rule, three machine-learning models, and a ranking that multiplies a model’s probability by the clicks a page is missing, over 100 splits with whole clients held out. The combined ranking was right for 80.5% of its top 50 pages, against 76.1% for the rule and 33.7% for random picking, while still finding almost as many of the missed clicks as the rule. For FlyRank’s problem, this supports adding a simple model to a clear rule when ordering a human review list; it does not show that editing a page would raise its clicks.</p>
 </section>
 </header>
 <nav aria-label="Contents"><b>Contents</b><ol>
@@ -65,10 +65,20 @@ header{grid-column:1}nav{grid-column:2;grid-row:1/span 2;margin:.6rem 0 0;positi
 <main>
 
 <h2 id="intro">Introduction</h2>
+<h3>The FlyRank problem behind this study</h3>
+<p>FlyRank researches, writes and publishes content on its clients’ websites, then uses search data to decide what to improve. Its product already flags pages that may need attention, using rules written by hand. Rules like these are clear and quick to check. They get harder to tune as signals multiply and interact.</p>
+<p>That leaves a daily question: <b>out of thousands of pages, which one should a person look at first?</b> This paper takes one slice of it, pages that people see in search but rarely click.</p>
 <p>Picture an editor with time to review 25 pages this month, on sites with thousands. Some pages appear in search results tens of thousands of times and get almost no clicks. They already have the audience. Something between being seen and being clicked is not working.</p>
 <p>The obvious approach is to list every page with a low click-through rate (CTR, clicks divided by impressions). That fails in two ways. Small pages often have a low CTR by chance, and a page at position 25 will usually get fewer clicks than one at position 3.</p>
 <p>So the useful question is narrower: <b>which pages will still be under-clicked next month, and which of those cost the most clicks?</b> A false alarm wastes a review. A miss leaves clicks on the table for a page that already ranks.</p>
-<p>A model is worth using here only if it beats a rule that anyone could write in one sentence.</p>
+<p>A model is worth using here only if it beats a rule that anyone could write in one sentence. I wrote that rule myself, in the same spirit as FlyRank’s flags. It is not FlyRank’s own rule, and nothing here measures how well FlyRank’s flags perform.</p>
+<h3>What the findings mean for that problem</h3>
+<ul>
+<li><b>Keep the rule, and add a little learning.</b> A clear rule was already right for 76.1% of its top 50. Combining it with a simple model raised that to 80.5%.</li>
+<li><b>Judge a list by the clicks at stake, not only by how often it is right.</b> The most accurate model found fewer of the missed clicks.</li>
+<li><b>Test on clients the model has not seen.</b> New clients are where a review list has to work, and random testing made some models look far better than they were.</li>
+<li><b>Leave the decision with a person.</b> The ranking shows where to look, not what is wrong.</li>
+</ul>
 
 <h2 id="data">Data</h2>
 <p>The main dataset is the <b>FlyRank starter dataset</b>: 30,000 pseudonymized pages from 32 clients. For each page it holds impressions and clicks for two back-to-back 30-day windows, plus facts such as page age, word count and search intent.</p>
