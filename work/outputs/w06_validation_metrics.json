@@ -1,0 +1,115 @@
+{
+  "dataset": "starter",
+  "pages": 8825,
+  "clients": 28,
+  "base_rate": 0.35376770538243624,
+  "before_after": {
+    "logistic regression": {
+      "AUC before": 0.819542194488824,
+      "AUC after": 0.8088369709548555,
+      "P@50 before": 0.82,
+      "P@50 after": 0.8,
+      "P@500 before": 0.802,
+      "P@500 after": 0.748
+    },
+    "random forest": {
+      "AUC before": 0.8274057069887918,
+      "AUC after": 0.808356650123905,
+      "P@50 before": 0.88,
+      "P@50 after": 0.84,
+      "P@500 before": 0.84,
+      "P@500 after": 0.762
+    },
+    "gradient boosting": {
+      "AUC before": 0.8298678005653094,
+      "AUC after": 0.8131410151641421,
+      "P@50 before": 1.0,
+      "P@50 after": 0.86,
+      "P@500 before": 0.846,
+      "P@500 after": 0.766
+    },
+    "COMBINED (my week-5 choice)": {
+      "AUC before": 0.7508379497938924,
+      "AUC after": 0.7470130188737106,
+      "P@50 before": 0.86,
+      "P@50 after": 0.82,
+      "P@500 before": 0.77,
+      "P@500 after": 0.752
+    },
+    "week-4 rule": {
+      "AUC before": 0.7422918110802468,
+      "AUC after": 0.7413638292129199,
+      "P@50 before": 0.78,
+      "P@50 after": 0.78,
+      "P@500 before": 0.724,
+      "P@500 after": 0.718
+    }
+  },
+  "new_client_splits": {
+    "n": 100,
+    "mean_scores": {
+      "rule P@50": 0.7608000000000001,
+      "combined P@50": 0.8050000000000002,
+      "rule missed clicks": 0.25505103900044623,
+      "combined missed clicks": 0.24308370064991258
+    },
+    "mean_gain_p50": 0.044199999999999996,
+    "better": 86,
+    "equal": 12,
+    "worse": 2
+  },
+  "leak_test": {
+    "my features (honest)": {
+      "ROC AUC": 0.8131410151641421,
+      "P@50": 0.86,
+      "P@500": 0.766
+    },
+    "+ avg_position (90 days, overlaps label)": {
+      "ROC AUC": 0.824286822977623,
+      "P@50": 0.96,
+      "P@500": 0.81
+    },
+    "+ ctr (90 days, overlaps label)": {
+      "ROC AUC": 0.9045488999967763,
+      "P@50": 1.0,
+      "P@500": 0.966
+    },
+    "+ ctr_vs_tier_last (label source)": {
+      "ROC AUC": 0.9999958718918294,
+      "P@50": 1.0,
+      "P@500": 1.0
+    }
+  },
+  "impression_floor_test": [
+    {
+      "minimum impressions": 500,
+      "pages judged": 8825,
+      "share of queue": 0.7936864825973559,
+      "base rate": 0.35376770538243624,
+      "rule P@50": 0.78,
+      "combined P@50": 0.82,
+      "rule P@500": 0.718,
+      "combined P@500": 0.752
+    },
+    {
+      "minimum impressions": 250,
+      "pages judged": 10363,
+      "share of queue": 0.932008274125371,
+      "base rate": 0.3673646627424491,
+      "rule P@50": 0.78,
+      "combined P@50": 0.86,
+      "rule P@500": 0.718,
+      "combined P@500": 0.752
+    },
+    {
+      "minimum impressions": 100,
+      "pages judged": 11012,
+      "share of queue": 0.9903768324489612,
+      "base rate": 0.38249182709771157,
+      "rule P@50": 0.78,
+      "combined P@50": 0.88,
+      "rule P@500": 0.718,
+      "combined P@500": 0.746
+    }
+  ]
+}
