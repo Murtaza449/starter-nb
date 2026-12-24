@@ -1,0 +1,95 @@
+{
+  "facts": {
+    "starter_pages": 30000,
+    "starter_clients": 32,
+    "eligible": 11119,
+    "judged": 8825,
+    "clients": 28,
+    "base_rate": 0.35376770538243624,
+    "usual_ctr_pct": 0.3085860719044201,
+    "top3_client_share": 0.7203399433427762
+  },
+  "warehouse": {
+    "rows": 9841378.0,
+    "judged_pages": 30788.0,
+    "clients": 29.0,
+    "test_pages": 5720.0,
+    "test_clients": 9.0,
+    "base_rate": 0.392,
+    "rule_auc": 0.764,
+    "rule_p50": 0.86,
+    "model_auc": 0.853,
+    "model_p50": 0.9
+  },
+  "results_100_splits": {
+    "Random picking": {
+      "p50": 0.3370473674950672,
+      "p50_sd": 0.055831378990333004,
+      "coverage": null,
+      "auc": 0.5,
+      "better": null,
+      "equal": null,
+      "worse": null
+    },
+    "Rule (baseline)": {
+      "p50": 0.7608,
+      "p50_sd": 0.08765958031043738,
+      "coverage": 0.2550510390004462,
+      "auc": 0.7442794011143213,
+      "better": null,
+      "equal": null,
+      "worse": null
+    },
+    "Logistic regression": {
+      "p50": 0.8031999999999999,
+      "p50_sd": 0.055027633095022385,
+      "coverage": 0.04321906616108063,
+      "auc": 0.809780363827532,
+      "better": 61.0,
+      "equal": 8.0,
+      "worse": 31.0
+    },
+    "Random forest": {
+      "p50": 0.804,
+      "p50_sd": 0.05140451577852127,
+      "coverage": 0.0636750438009576,
+      "auc": 0.8130466147316789,
+      "better": 63.0,
+      "equal": 6.0,
+      "worse": 31.0
+    },
+    "Gradient boosting": {
+      "p50": 0.8373999999999999,
+      "p50_sd": 0.08421497263647133,
+      "coverage": 0.15145393433882712,
+      "auc": 0.8104802337257289,
+      "better": 83.0,
+      "equal": 4.0,
+      "worse": 13.0
+    },
+    "Combined ranking": {
+      "p50": 0.805,
+      "p50_sd": 0.08786468016331717,
+      "coverage": 0.2430837006499126,
+      "auc": 0.7501068763015643,
+      "better": 86.0,
+      "equal": 12.0,
+      "worse": 2.0
+    }
+  },
+  "gain_pages": {
+    "mean": 2.21,
+    "p10": 0.0,
+    "p90": 4.0000000000000036
+  },
+  "seeds": [
+    100,
+    199
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}

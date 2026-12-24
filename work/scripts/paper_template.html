@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Search Pages Should an Editor Review First? | Murtaza Naqvi</title>
+<meta name="description" content="A simple model combined with a transparent rule picks under-clicked search pages slightly better than the rule alone, measured on clients it had never seen.">
+<meta property="og:title" content="Which Search Pages Should an Editor Review First?">
+<meta property="og:description" content="Ranking under-clicked search pages, tested on clients the model had never seen.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://murtaza449.github.io/starter-nb/">
+<meta property="og:image" content="https://murtaza449.github.io/starter-nb/img/accuracy_and_value.png">
+<style>
+:root{color-scheme:light;--ink:#191919;--soft:#5c5c5c;--line:#dcdcdc;--link:#1757ac;--tint:#eef5fd;
+--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:1.125rem/1.62 var(--serif)}
+.wrap{max-width:66rem;margin:0 auto;padding:3.5rem 1.25rem 4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:0 4rem}
+header,main{max-width:42rem;min-width:0}
+h1{font:700 2.5rem/1.14 var(--serif);letter-spacing:-.012em;margin:0 0 .9rem;text-wrap:balance}
+h2{font:700 1.6rem/1.25 var(--serif);margin:3.25rem 0 .8rem;scroll-margin-top:1.5rem;text-wrap:balance}
+h3{font:700 1.15rem/1.35 var(--serif);margin:2rem 0 .4rem;text-wrap:balance}
+p,ul,ol{margin:0 0 1.1rem}li{margin-bottom:.45rem}ul,ol{padding-left:1.35rem}
+a{color:var(--link);text-underline-offset:.16em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+a:focus-visible,.scroll:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.sub{font-size:1.25rem;line-height:1.5;color:var(--soft);margin-bottom:1.2rem}
+.by{font:.95rem/1.6 var(--sans);color:var(--soft);margin:0 0 2.25rem}.by b{color:var(--ink)}
+.abstract{background:var(--tint);padding:1.5rem 1.6rem;border-radius:6px}
+.abstract h2{margin:0 0 .5rem;font-size:1.25rem}.abstract p{margin:0}
+nav{font:.92rem/1.45 var(--sans);margin:2rem 0 0;max-width:42rem}
+nav b{display:block;margin-bottom:.4rem}nav ol{list-style:none;padding:0;margin:0;columns:2;column-gap:1.5rem}
+nav li{margin:0;break-inside:avoid}nav a{color:var(--soft);text-decoration:none;display:block;padding:.28rem 0}nav a:hover{color:var(--link);text-decoration:underline}
+figure{margin:2rem 0 2.25rem}figure img{display:block;width:100%;height:auto}
+figcaption{font:.95rem/1.5 var(--sans);color:var(--soft);margin-top:.7rem}figcaption b{color:var(--ink)}
+.scroll{overflow-x:auto;margin:1.5rem 0 .6rem}
+table{border-collapse:collapse;width:100%;font:.92rem/1.4 var(--sans);font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th[scope=row],thead th:first-child,td.t,th.t{text-align:left}th[scope=row]{font-weight:600}
+thead th{font-weight:600;color:var(--soft);border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+tr.pick{background:var(--tint)}
+.hint{display:none}.note{font:.92rem/1.5 var(--sans);color:var(--soft)}
+code{font:.88em/1.4 ui-monospace,Consolas,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:#f6f6f6;border-radius:6px;padding:1rem 1.1rem;overflow-x:auto;font-size:.95rem}pre code{overflow-wrap:normal}
+@media(min-width:62rem){.wrap{grid-template-columns:42rem 13rem;justify-content:center;padding-top:5rem}
+header{grid-column:1}nav{grid-column:2;grid-row:1/span 2;margin:.6rem 0 0;position:sticky;top:2.5rem;align-self:start}nav ol{columns:1}main{grid-column:1}}
+@media(max-width:36rem){body{font-size:1.0625rem}h1{font-size:2rem}.wrap{padding-top:2rem}.abstract{padding:1.2rem 1.15rem}table.wide{min-width:36rem}.hint{display:inline}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav{display:none}.wrap{display:block;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Which Search Pages Should an Editor Review First?</h1>
+<p class="sub">Ranking pages that are seen often but clicked too little, tested on clients the model had never seen</p>
+<p class="by"><b>Murtaza Naqvi</b><br>FlyRank ML Internship, Applied Search Intelligence · December 2026<br><a href="{{REPO}}">Code and notebooks</a></p>
+<section class="abstract" id="abstract">
+<h2>Abstract</h2>
+<p>Content teams can review only a few pages a month, so which under-clicked search pages should they look at first? I studied {{judged}} pseudonymized pages from {{clients}} clients, using one 30-day window to rank them and the next 30 days to see which stayed under-clicked. I compared a hand-written rule, three machine-learning models, and a ranking that multiplies a model’s probability by the clicks a page is missing, over 100 splits with whole clients held out. The combined ranking was right for {{comb}} of its top 50 pages, against {{rule}} for the rule and {{base}} for random picking, while still finding almost as many of the missed clicks as the rule. The result supports a human review list; it does not show that editing a page would raise its clicks.</p>
+</section>
+</header>
+<nav aria-label="Contents"><b>Contents</b><ol>
+<li><a href="#abstract">Abstract</a></li><li><a href="#intro">Introduction</a></li><li><a href="#data">Data</a></li><li><a href="#method">Methodology</a></li><li><a href="#results">Results</a></li><li><a href="#limits">Limitations</a></li><li><a href="#actions">Recommendations</a></li><li><a href="#repro">Reproducibility</a></li><li><a href="#credit">Data credit</a></li></ol></nav>
+<main>
+
+<h2 id="intro">Introduction</h2>
+<p>Picture an editor with time to review 25 pages this month, on sites with thousands. Some pages appear in search results tens of thousands of times and get almost no clicks. They already have the audience. Something between being seen and being clicked is not working.</p>
+<p>The obvious approach is to list every page with a low click-through rate (CTR, clicks divided by impressions). That fails in two ways. Small pages often have a low CTR by chance, and a page at position 25 will usually get fewer clicks than one at position 3.</p>
+<p>So the useful question is narrower: <b>which pages will still be under-clicked next month, and which of those cost the most clicks?</b> A false alarm wastes a review. A miss leaves clicks on the table for a page that already ranks.</p>
+<p>A model is worth using here only if it beats a rule that anyone could write in one sentence.</p>
+
+<h2 id="data">Data</h2>
+<p>The main dataset is the <b>FlyRank starter dataset</b>: {{pages}} pseudonymized pages from {{allclients}} clients. For each page it holds impressions and clicks for two back-to-back 30-day windows, plus facts such as page age, word count and search intent.</p>
+<ul>
+<li><b>To rank a page,</b> it needed at least 500 impressions in the earlier window. That left {{eligible}} pages.</li>
+<li><b>To judge a page,</b> it also needed 500 in the later window. That left {{judged}} pages from {{clients}} clients, and {{judgedbase}} of them were under-clicked.</li>
+</ul>
+<h3>A second check on the warehouse</h3>
+<p>I also ran a smaller version of the test on the <a href="https://huggingface.co/datasets/FlyRank/internship-warehouse">FlyRank warehouse release</a> (build v20260703). The full release has about 79 million daily rows. I used one table, <code>fact_content_daily_performance</code>, for one month, March 2026: about {{wrows}} rows. Features came from 1–15 March and outcomes from 16–31 March.</p>
+<h3>What I left out, and why</h3>
+<ul>
+<li><b>Anything measured during the outcome window,</b> including 90-day averages that overlap it. It would give away the answer.</li>
+<li><b>Trend columns,</b> because they are calculated from the outcome window.</li>
+<li><b>Days since the last update,</b> because an update may have happened after the ranking date.</li>
+<li><b>Client and page codes as inputs.</b> They are used only to keep clients apart.</li>
+</ul>
+<p>The data contains no client names, web addresses or search queries, and neither does this paper.</p>
+
+<h2 id="method">Methodology</h2>
+<h3>What counts as under-clicked</h3>
+<p>A page counts as under-clicked when its CTR in the later window is <b>below half</b> the CTR of pages in the same position group (top 3, 4–10, 11–20, 21–50, deeper). The clicks are observed. The “half” line is my choice.</p>
+<h3>The rule to beat</h3>
+<p>Flag a page if its earlier CTR was below half the usual {{ctr}}. Rank flagged pages by <b>missing clicks</b>: the clicks they would have had at the usual rate, minus the clicks they got.</p>
+<h3>The models</h3>
+<p>Logistic regression, a random forest (300 trees, at least 20 pages per leaf) and gradient boosting (150 rounds, depth 3, learning rate 0.05). All use the same 11 inputs, known before the outcome window: impressions, clicks, CTR against usual, sessions, page age, word count, search volume, cost per click, competition, search intent and content type.</p>
+<h3>The combined ranking</h3>
+<p>The models say how <i>likely</i> a problem is to last. The rule says how much it <i>costs</i>. The combined ranking multiplies the two: logistic regression’s probability times the page’s missing clicks.</p>
+<h3>Testing on clients never seen</h3>
+<p>Pages from one client resemble each other. If some are used for training and others for testing, a model can look skilled by recognising the client. So each of the 100 splits holds out 30% of the <b>clients</b>. The usual CTR is also calculated from training clients only.</p>
+<p>I report two measures. <b>Accuracy in the top 50</b> (Precision@50) is the share of the first 50 pages that really stayed under-clicked. <b>Missed clicks found</b> is the share of all missed clicks that sit in those 50 pages. A list can be accurate and still useless if it only finds tiny pages.</p>
+<h3>Checking for leaks</h3>
+<p>I kept a list of forbidden columns and tested the alarm by adding some on purpose. The label’s own source pushed ROC AUC from {{honest}} to {{leak}}, as a leak should. A 90-day CTR that only partly overlaps the outcome still raised it to {{ctr90}}. None of these columns are in the final inputs.</p>
+<h3>Assumptions</h3>
+<p>I assume that a low CTR against pages at a similar position is worth a person’s time, and that the next 30 days are a fair test of whether the problem lasts.</p>
+
+<h2 id="results">Results</h2>
+<h3>The combined ranking beats the rule by about {{gain}} pages in 50</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table"><table class="wide">
+<thead><tr><th>Ranking</th><th>Accuracy in top 50</th><th>Spread (SD, points)</th><th>Missed clicks found</th><th>ROC AUC</th><th>Better / equal / worse than rule</th></tr></thead>
+<tbody>
+{{rows}}</tbody></table></div>
+<p class="note"><span class="hint">Swipe the table to see every column. </span>Averages over the same 100 client-held-out splits. Spread is the standard deviation across splits.</p>
+<p>The rule is already strong: {{rule}} of its top 50 stayed under-clicked, against {{base}} for random picking. The combined ranking reached {{comb}}. It was better on {{better}} splits, equal on {{equal}} and worse on {{worse}}.</p>
+<figure><img src="img/gain_by_split.png" width="1320" height="780" alt="Bar chart of extra correct pages per split. Two splits lost one page, twelve tied, and 86 gained between one and five pages."><figcaption><b>The gain is small but steady.</b> On most splits the combined ranking found one to four more correct pages than the rule.</figcaption></figure>
+
+<h3>The most accurate model is not the most useful one</h3>
+<p>Gradient boosting was right more often, at {{gbm}}. But its top 50 held only {{gbm_cover}} of the missed clicks, against {{comb_cover}} for the combined ranking and {{rule_cover}} for the rule. Logistic regression alone found just {{log_cover}}.</p>
+<p>The models gain accuracy partly by choosing smaller pages, where a problem is easy to spot and matters less. I prefer the combined ranking because it improves accuracy and keeps nearly all of the rule’s value. A team that only cares about being right most often could reasonably pick gradient boosting.</p>
+<figure><img src="img/accuracy_and_value.png" width="1320" height="1320" loading="lazy" alt="Two bar charts comparing five rankings on accuracy in the top 50 and on share of missed clicks found. Values are in the table above."><figcaption><b>Accuracy alone hides the trade-off.</b> The rankings look alike in the top chart and very different in the bottom one.</figcaption></figure>
+
+<h3>How you test changes what you believe</h3>
+<p>In a separate five-part test, I scored the same pages twice. With pages split at random, gradient boosting looked perfect: {{gb_before}} in its top 50. With whole clients held out, it fell to {{gb_after}}. The rule, which learns almost nothing from the data, did not move.</p>
+<figure><img src="img/split_matters.png" width="1320" height="860" loading="lazy" alt="Dot chart. Moving from random splits to unseen clients: gradient boosting 100 to 86 percent, random forest 88 to 84, combined 86 to 82, logistic regression 82 to 80, rule 78 to 78."><figcaption><b>Random splits flatter flexible models.</b> These figures come from one five-part test, so they differ slightly from the 100-split table.</figcaption></figure>
+
+<h3>The warehouse check points the same way</h3>
+<p>On March 2026 warehouse data, a five-input random forest was right for {{wmodel}} of its top 50, against {{wrule}} for a similar rule and {{wbase}} for random picking. That covers {{wpages}} pages, with {{wtest}} from {{wtestclients}} unseen clients used for testing. It is one split and a two-page difference, so I read it as encouraging, not as confirmation.</p>
+
+<h3>What the model relies on, and where it fails</h3>
+<p>The logistic regression inside the combined ranking relies mostly on last month’s CTR against usual, then on clicks and impressions. Intent, word count, age and cost per click added almost nothing. In other words, it uses the rule’s own signal more smoothly. It did not find a hidden one.</p>
+<p>Its errors have a pattern. At a 50% cut-off, about 46% of its warnings on pages at positions 21–50 were false alarms, and it missed about 55% of the under-clicked pages at positions 4–10. It cannot see position, because the only position figure in the starter data overlaps the outcome window. Fixing that looks more useful than a more complex model.</p>
+
+<h2 id="limits">Limitations</h2>
+<ul>
+<li><b>One pair of months.</b> Nothing here shows the result would hold in another season.</li>
+<li><b>Few clients.</b> Three clients supply {{top3}} of the judged pages, and the 100 splits reshuffle the same {{clients}} clients. They show the result does not depend on one lucky split. They are not 100 independent tests.</li>
+<li><b>I chose the combined ranking after seeing results on this data,</b> so its score may be slightly flattering. It needs a test on a month nobody has looked at.</li>
+<li><b>Judging a page uses future information,</b> because it needs 500 impressions in the later window. Lowering that to 100 did not change the conclusion ({{floor_comb}} against {{floor_rule}} for the rule, in the five-part test).</li>
+<li><b>Position overlaps the outcome.</b> It never enters a score, but it defines the peer groups in the label and the action groups below.</li>
+<li><b>The warehouse check is not independent proof.</b> It used different inputs and a slightly different rule, and some pages may be listed twice.</li>
+<li><b>No cause is shown.</b> A low CTR says where to look, not why. No page was edited, so this study cannot say that a rewrite would win clicks.</li>
+</ul>
+
+<h2 id="actions">Ranked recommendations</h2>
+<p>The ranking decides which page comes first. These hand-written groups suggest what to check first, listed by the missed clicks they hold, with monitor-only pages last.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Recommended actions table"><table class="wide">
+<thead><tr><th>Group</th><th class="t">Which pages</th><th class="t">First action</th><th>Stayed under-clicked</th><th>Pages judged</th><th>Missed clicks</th></tr></thead>
+<tbody>
+{{actions}}</tbody></table></div>
+<p class="note"><span class="hint">Swipe the table to see every column. </span>Groups use a 90-day average position, so these rates are descriptive.</p>
+<ol>
+<li><b>Start with pages that already rank well.</b> They hold more missed clicks than all the other groups together.</li>
+<li><b>Review about 25 pages a month.</b> At an assumed 45 minutes each, that is about {{h25}} hours. In this data {{p25}} of the top 25 stayed under-clicked, but lists of nearby sizes did a little worse, so plan for about eight in ten.</li>
+<li><b>Limit how many pages come from one client.</b> If one site fills the list, look for a shared cause.</li>
+<li><b>Keep a comparison.</b> For every page you change, leave a similar one alone. Otherwise nobody can say whether the change helped.</li>
+</ol>
+<h3>Do not use page age as a trigger</h3>
+<p>“Refresh the oldest pages first” is common advice. In this data, pages older than a year lost visibility <i>least</i> often: {{old}} lost more than 20% of their impressions, against {{young}} of pages aged 91–180 days. Most of that gap came from differences between clients. With those removed, it shrank to {{old2}} against {{young2}}.</p>
+<figure><img src="img/page_age.png" width="1320" height="860" loading="lazy" alt="Bar chart of pages that lost over 20 percent of impressions by age. Plain rates: 73, 71, 61 and 45 percent from youngest to oldest. With client differences removed: 62, 65, 62 and 56 percent."><figcaption><b>Older pages did not fade faster here.</b> This is one month, and old pages in the data are the ones that survived.</figcaption></figure>
+<h3>What a person must decide</h3>
+<p>Never automate publishing new titles, deleting or merging pages, bulk edits to a site, or changes to health, legal or financial pages. The score finds low clicks. It does not know the reason. The <a href="{{NB}}w07_action_playbook.ipynb">full playbook</a> covers review checks and the signs that the ranking has gone stale.</p>
+
+<h2 id="repro">Reproducibility</h2>
+<p>Everything on the starter data can be rerun from the <a href="{{REPO}}">public repository</a>:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Commands"><pre><code>git clone {{REPO}}
+cd starter-nb
+pip install -r requirements.txt jupyter
+jupyter nbconvert --to notebook --execute --inplace work/notebooks/capstone.ipynb
+python work/scripts/build_paper.py</code></pre></div>
+<ul>
+<li><a href="{{NB}}capstone.ipynb">Capstone notebook</a>: the headline table and every chart on this page</li>
+<li><a href="{{NB}}w03_data_contract.ipynb">Data contract and warehouse check</a> (needs free access to the gated dataset)</li>
+<li><a href="{{NB}}w04_baseline_score.ipynb">Baseline rule</a></li>
+<li><a href="{{NB}}w05_model.ipynb">Models and error analysis</a></li>
+<li><a href="{{NB}}w06_validation_audit.ipynb">Validation and claim audit</a></li>
+<li><a href="{{NB}}w07_action_playbook.ipynb">Action playbook</a></li>
+</ul>
+<p>The headline splits use seeds 100–199 and the models use seed 42. Versions: {{vers}}. Other versions may shift results slightly. The numbers behind this page are saved in <a href="{{REPO}}/tree/main/work/outputs">work/outputs</a>.</p>
+
+<h2 id="credit">Acknowledgments and data credit</h2>
+<p><b>Built on the FlyRank ML Internship dataset</b>, provided by <a href="https://flyrank.ai">FlyRank</a> (<a href="https://flyrank.ai">https://flyrank.ai</a>). Thank you to the FlyRank team for the data, the starter code and the weekly sessions. The questions I asked of my own work were shaped by reading FlyRank’s report, <a href="flyrank-seo-research-march-2026.pdf">The State of AI-Driven SEO, March 2026</a>.</p>
+<p>I used Claude, an AI assistant, to help write code and draft text. I am responsible for the content and any errors.</p>
+</main>
+</div>
+</body>
+</html>
